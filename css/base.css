@@ -1,0 +1,21 @@
+/* Reset and accessibility only. Every product defines its own look. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+button:disabled{cursor:not-allowed}
+a{color:inherit}
+canvas,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+h1:focus,h2:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[role=status].sr{top:0;left:0}
+.skip{position:fixed;left:12px;top:-80px;z-index:99;padding:12px 18px;background:#000;color:#fff}
+.skip:focus{top:12px}
+.gl-note{position:absolute;inset:auto 16px 16px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+footer{flex-wrap:wrap;align-items:baseline}
+.own{font-size:inherit;white-space:nowrap}
+footer a{display:inline-block;padding-block:4px}

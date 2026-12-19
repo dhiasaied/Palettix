@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reluma: restoration, Skarnland grid</title>
+<meta name="description" content="Choose the next safe step while bringing a country's power back after a blackout.">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/reluma.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="hz"><output id="hz">50.00</output><span>Hz</span></div>
+  <canvas id="trace" role="img" aria-label="System frequency over the last minute"></canvas>
+  <dl class="facts"><div><dt>Homes with power</dt><dd id="homes"></dd></div><div><dt>Power available</dt><dd id="cap"></dd></div><div><dt>In use</dt><dd id="use"></dd></div><div><dt>Since blackout</dt><dd id="clock"></dd></div></dl>
+</header>
+<main id="main">
+  <section data-view="restore" class="restore">
+    <h1 class="sr">Restoration map and next steps</h1>
+    <div class="map" id="map"><div id="tags"></div></div>
+    <aside class="next" aria-label="Next steps"><h2>Safe to do next</h2><ol id="steps"></ol><h2 id="later-h">Not yet</h2><ol id="later"></ol></aside>
+    <div class="sim" id="sim" aria-live="polite"></div>
+  </section>
+  <section data-view="alarms" class="alarms" hidden>
+    <div><h1 id="al-h"></h1><p class="lead">Alarms with one cause are shown as one line. Fix the cause and the rest clear themselves.</p></div>
+    <div id="causes"></div>
+  </section>
+  <section data-view="handover" class="handover" hidden>
+    <div><h1>Handover to the night desk</h1><p class="lead">Written from the log. Change anything that reads wrong.</p>
+    <label class="field"><span>What the next desk needs to know</span><textarea id="note" rows="11"></textarea></label>
+    <label class="field"><span>Your initials</span><input id="sign" maxlength="4" autocomplete="off"></label>
+    <button class="do" id="hand">Hand over the desk</button><p id="handed" role="status"></p></div>
+    <div><h2>Switching log</h2><ol class="log" id="log"></ol></div>
+  <p class="all"><a href="../index.html">All eight products</a> Fictional island and grid.</p>
+  </section>
+  <footer><small class="own">© 2026 Dhia Eddine Saied</small></footer>
+</main>
+<nav aria-label="Main"><a class="mark" href="../index.html" aria-label="Reluma, back to all eight products">Reluma</a><a href="#restore" data-go><kbd>F1</kbd>Restore</a><a href="#alarms" data-go><kbd>F2</kbd>Alarms <b id="al-n"></b></a><a href="#handover" data-go><kbd>F3</kbd>Handover</a><button id="reset">Start the exercise again</button></nav>
+<script src="../js/reluma.js"></script>
+</body>
+</html>

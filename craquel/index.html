@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craquel: Pears and a delft jug, loan check</title>
+<meta name="description" content="Condition reports for artworks that travel, checked under a raking light you control.">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/craquel.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="mark" href="#look" data-go>Craquel</a>
+  <nav aria-label="Main"><a href="#look" data-go>Examine</a><a href="#compare" data-go>Compare</a><a href="#report" data-go>Sign</a></nav>
+</header>
+<main id="main">
+<div class="wall" id="wall">
+  <div class="easel" id="easel"><div id="pins" class="pins"></div><button class="lamp" id="lamp" aria-label="Lamp. Arrow keys move it around the painting"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M20 8h24v9H20z" fill="#f4eedd"/><path d="M24 17h16l6 20H18z" fill="#d98e1f"/><path d="M15 37h34v6H15z" fill="#fff6d8"/></svg></button>
+  <div class="wipe" id="wipe" hidden><span>4 March, leaving Ghent</span><span>Today, arriving in Oslo</span></div></div>
+  <div class="tools">
+    <div class="lights" id="lights" role="group" aria-label="Light"><button data-value="rake" aria-pressed="true">Raking</button><button data-value="day" aria-pressed="false">Daylight</button><button data-value="uv" aria-pressed="false">Ultraviolet</button></div>
+    <label class="near" id="low-l"><span>Height of lamp</span><input type="range" id="low" min="4" max="60" value="13"></label>
+    <label class="near"><span>Closer</span><input type="range" id="zoom" min="1" max="6" step="0.05" value="1"></label>
+    <label class="near" id="split-l" hidden><span>Slide between dates</span><input type="range" id="split" min="0" max="100" value="50"></label>
+  </div>
+</div>
+<aside>
+  <section data-view="look">
+    <h1>Pears and a delft jug</h1>
+    <p class="by">Attributed to Annetje Vos<br><em>about 1662, oil on canvas, 64 × 80 cm</em></p>
+    <p class="hint" id="hint">Drag the lamp low across the canvas. Cracks and lifted paint throw shadows long before they can be seen head on.</p>
+    <div class="layers" id="layers" role="group" aria-label="Mark on the painting"><button data-k="c" aria-pressed="false"><i></i>Cracks</button><button data-k="r" aria-pressed="false"><i></i>Old retouching</button><button data-k="l" aria-pressed="false"><i></i>Loss</button></div>
+    <ol class="marks" id="marks"></ol>
+  </section>
+  <section data-view="compare" hidden>
+    <h1 id="cmp-h"></h1>
+    <p class="hint">Both dates were photographed under the same lamp position. Decide each difference before anyone signs.</p>
+    <ol class="diffs" id="diffs"></ol>
+  </section>
+  <section data-view="report" hidden>
+    <h1 id="rep-h"></h1>
+    <dl class="pass"><div><dt>Object</dt><dd>GH 1931.14</dd></div><div><dt>Owner</dt><dd>Museum Leie, Ghent</dd></div><div><dt>Borrower</dt><dd>Fjordgalleriet, Oslo</dd></div><div><dt>Crate</dt><dd>18.2 to 20.1 °C, 49 to 53 % humidity, one tilt of 14° on 5 March</dd></div></dl>
+    <ul class="found" id="found"></ul>
+    <form id="sign"><label for="name">Registrar receiving the work</label><div><input id="name" autocomplete="off" spellcheck="false" placeholder="Type your full name"><button id="sign-b">Sign</button></div><p id="sign-m" role="status"></p></form>
+    <ol class="chain" id="chain"></ol>
+    <button class="print" id="print">Print the report</button>
+  </section>
+  <footer><a href="../index.html">All eight products</a><span>Fictional painting, painter and museums.</span><small class="own">© 2026 Dhia Eddine Saied</small></footer>
+</aside>
+</main>
+<script src="../js/craquel.js"></script>
+</body>
+</html>

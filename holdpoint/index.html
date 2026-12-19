@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holdpoint: requests waiting for you</title>
+<meta name="description" content="Review what your company's AI agents want to do, before they do it.">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/holdpoint.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="#queue" data-go aria-label="Holdpoint, go to requests">
+    <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path d="M2 15h9M19 15h9" stroke="currentColor" stroke-width="4"/><rect x="11" y="4" width="8" height="22" fill="currentColor"/></svg>
+    Holdpoint
+  </a>
+  <nav aria-label="Main">
+    <a href="#queue" data-go>Requests <b id="n-open"></b></a>
+    <a href="#limits" data-go>Limits</a>
+    <a href="#record" data-go>Record</a>
+  </nav>
+  <p class="who">Finance desk, Tannhauser Freight</p>
+</header>
+<main id="main">
+  <section data-view="queue" class="desk">
+    <aside class="tags" aria-label="Waiting requests"><ol id="tags"></ol></aside>
+    <article class="sheet" id="sheet"></article>
+    <aside class="plate" id="plate" aria-label="Decision"></aside>
+  </section>
+
+  <section data-view="limits" class="limits" hidden>
+    <h1>How far agents go alone</h1>
+    <p class="lead">Each mark is one request from November. Marks to the right of the line stopped and waited for a person.</p>
+    <div id="strips"></div>
+    <div class="sum"><p id="sum"></p><button class="btn solid" id="save">Save limits</button></div>
+  </section>
+
+  <section data-view="record" class="record" hidden>
+    <div class="rec-head"><h1>What was decided, and on what evidence</h1><button class="btn" id="csv">Export CSV</button></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Decision record"><table id="log"></table></div>
+    <p class="note" id="pattern"></p>
+  </section>
+</main>
+<div class="undo" id="undo" hidden><p></p><button class="btn">Undo</button></div>
+<footer><a href="../index.html">All eight products</a><span>Fictional company and data</span><small class="own">© 2026 Dhia Eddine Saied</small></footer>
+<script src="../js/holdpoint.js"></script>
+</body>
+</html>

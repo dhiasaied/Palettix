@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afterlabel: Chore jacket No. 4</title>
+<meta name="description" content="One garment record for the person who wears it, mends it, recycles it or makes it.">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/afterlabel.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="table">
+  <header>
+    <a class="mark" href="#wear" data-go>Afterlabel</a>
+    <p id="piece-no">Jacket 00417 of 2,300</p>
+  </header>
+  <div class="cloth" id="cloth"></div>
+  <div class="tools">
+    <div class="said" id="said" aria-live="polite"></div>
+    <label class="apart"><span>Sewn together</span><input type="range" id="apart" min="0" max="1" step="0.01" value="0" aria-label="Take the jacket apart"><span>Cut pieces</span></label>
+    <div class="parts" id="parts" role="group" aria-label="Pieces of the jacket"></div>
+  </div>
+</div>
+
+<main class="label" id="main">
+  <svg class="selv" aria-hidden="true" width="100%" height="26"><defs><pattern id="w" width="24" height="26" patternUnits="userSpaceOnUse"><path d="M0 3h24M0 23h24" stroke="var(--ink)" stroke-width="2"/><path d="M4 13h4v-4h4v-4M12 5v4h4v4h4M20 13h-4v4h-4v4M12 21v-4H8v-4H4" fill="none" stroke="var(--accent)" stroke-width="2.6"/></pattern></defs><rect width="100%" height="26" fill="url(#w)"/></svg>
+  <nav aria-label="Who is looking?">
+    <a href="#wear" data-go>I wear it</a><a href="#mend" data-go>I mend it</a><a href="#sort" data-go>I recycle it</a><a href="#make" data-go>I make it</a>
+  </nav>
+
+  <section data-view="wear">
+    <h1>Chore jacket No. 4</h1>
+    <p class="lead" id="owner">Yours since March 2026. Heavy cotton twill that gets softer with every wash.</p>
+    <h2>Where it has been</h2>
+    <ol class="trip">
+      <li><b>Cotton grown</b><span>Menemen, Türkiye</span><i data-ok>Certificate checked</i></li>
+      <li><b>Spun, dyed and woven</b><span>Denizli, Türkiye</span><i data-ok>Certificate checked</i></li>
+      <li><b>Buttons cut from corozo nut</b><span>Manabí, Ecuador</span><i>Stated by supplier</i></li>
+      <li><b>Cut and sewn</b><span>Guimarães, Portugal</span><i data-ok>Visited in May 2025</i></li>
+    </ol>
+    <h2>Keep it well</h2>
+    <ul class="care" id="care"></ul>
+    <div class="pass"><h2>Giving it to someone?</h2><p>Its history and repairs go with it. Your name does not.</p><button class="sew" id="pass">Pass it on</button><p class="code" id="code" role="status"></p></div>
+  </section>
+
+  <section data-view="mend" hidden>
+    <h1>Mend the left sleeve</h1>
+    <p class="lead">The elbow was reported thin on 2 December. Pick another piece on the jacket to see its repairs.</p>
+    <div id="mend"></div>
+    <h2>Repairs so far</h2>
+    <ol class="trip" id="repairs"></ol>
+  </section>
+
+  <section data-view="sort" hidden>
+    <h1>Take it apart in four minutes</h1>
+    <p class="lead">Everything except the buttons, thread and label can go to cotton recycling.</p>
+    <div class="stack" id="stack"></div>
+    <ol class="steps" id="steps"></ol>
+    <p class="verdict" id="verdict" role="status"></p>
+  </section>
+
+  <section data-view="make" hidden>
+    <h1>Five answers still missing</h1>
+    <p class="lead">A shopper, a mender and a recycler each lose something when a field is empty. Pieces shown in white have no data yet.</p>
+    <div id="fields"></div>
+    <h2>One record, any brand</h2>
+    <p>The same components in three house styles.</p>
+    <div class="brands" id="brands" role="group" aria-label="Brand style">
+      <button data-value="pell" aria-pressed="true"><i style="background:#f3a9c1"></i><i style="background:#b3173f"></i>Morrow &amp; Pell</button>
+      <button data-value="ost" aria-pressed="false"><i style="background:#c9cf3f"></i><i style="background:#23402f"></i>Ostrava Works</button>
+      <button data-value="lum" aria-pressed="false"><i style="background:#dcd3ee"></i><i style="background:#e3501f"></i>Lumme Kids</button>
+    </div>
+    <p class="small">The EU plans to adopt its textile rules, including product passports, in late 2027. The exact fields are not final.</p>
+  </section>
+  <footer><a href="../index.html">All eight products</a><span>Fictional brands and data</span><small class="own">© 2026 Dhia Eddine Saied</small></footer>
+</main>
+<script src="../js/afterlabel.js"></script>
+</body>
+</html>

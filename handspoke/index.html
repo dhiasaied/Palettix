@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handspoke: your visit, in sign language</title>
+<meta name="description" content="A medical visit that a Deaf patient, a doctor and a remote interpreter share on one screen.">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/handspoke.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="mark" href="#before" data-go aria-label="Handspoke, start of visit">
+    <svg viewBox="0 0 44 40" width="44" height="40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M6 22v7a8 8 0 0 0 8 8h3a8 8 0 0 0 8-8V13M13 22V7M19 22V4"/><path d="M33 34a13 13 0 0 0 0-20M39 38"/></g></svg>
+    <span>Handspoke</span>
+  </a>
+  <nav aria-label="Your visit">
+    <a href="#before" data-go>Before</a>
+    <a href="#room" data-go>In the room</a>
+    <a href="#after" data-go>What we agreed</a>
+  </nav>
+  <button class="help" id="help">I need help now</button>
+</header>
+<main id="main">
+
+<section data-view="before" class="before">
+  <div class="hello tile" id="p-hello"></div>
+  <div class="setup">
+    <h1>How should we talk today?</h1>
+    <p class="big">Your visit with Dr Lindqvist starts at 10:20. Choose once. The room will be ready this way every time.</p>
+    <fieldset><legend>Language</legend><div class="pills" id="lang">
+      <button data-value="British Sign Language" aria-pressed="true">British Sign Language</button>
+      <button data-value="French Sign Language" aria-pressed="false">French Sign Language</button>
+      <button data-value="Tunisian Sign Language" aria-pressed="false">Tunisian Sign Language</button>
+      <button data-value="Captions only" aria-pressed="false">Captions only</button></div></fieldset>
+    <fieldset><legend>Interpreter</legend><div class="pills" id="who">
+      <button data-value="any" aria-pressed="true">Anyone</button>
+      <button data-value="woman" aria-pressed="false">A woman</button>
+      <button data-value="man" aria-pressed="false">A man</button></div></fieldset>
+    <fieldset><legend>Caption size</legend><div class="pills sizes" id="size">
+      <button data-value="22" aria-pressed="false" aria-label="Small captions" style="font-size:18px">Aa</button>
+      <button data-value="28" aria-pressed="true" aria-label="Medium captions" style="font-size:24px">Aa</button>
+      <button data-value="38" aria-pressed="false" aria-label="Large captions" style="font-size:32px">Aa</button></div></fieldset>
+    <p class="match" id="match" role="status"></p>
+    <a class="go" href="#room">Go into the room</a>
+  </div>
+</section>
+
+<section data-view="room" class="room" hidden>
+  <h1 class="sr">In the room</h1>
+  <div class="interp tile" id="p-int"><span class="name" id="int-name">Imani, interpreter</span></div>
+  <div class="doc tile" id="p-doc"><span class="name">Dr Lindqvist</span></div>
+  <div class="caption" id="caption" aria-live="polite"></div>
+  <div class="map">
+    <div class="body3d" id="body"></div>
+    <button class="flip" id="flip">See the back</button>
+    <div class="where">
+      <label for="part">Where does it hurt?</label>
+      <select id="part"></select>
+      <div class="kinds" id="kind" role="group" aria-label="What does it feel like?"></div>
+      <div class="scale"><span id="lvl-t">How strong?</span><div id="lvl" role="group" aria-labelledby="lvl-t"></div></div>
+      <button class="go small" id="show">Show the doctor</button>
+    </div>
+  </div>
+  <div class="bar" role="group" aria-label="Tell the room">
+    <button id="lost"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 14a7 7 0 1 1 10 6c-3 2-3 3-3 6M20 33v.5"/></svg>I didn’t understand</button>
+    <button id="again"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 20a11 11 0 1 0 4-8M8 7v8h8"/></svg>Say it again</button>
+    <button id="pause"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 9v22M26 9v22"/></svg><span>Wait</span></button>
+    <button id="next" class="lead">Next</button>
+  </div>
+</section>
+
+<section data-view="after" class="after" hidden>
+  <h1>What we agreed</h1>
+  <div class="agreed" id="agreed"></div>
+  <div class="foot"><button class="go" id="save">Save as text</button><p>Dr Lindqvist checked this summary with you and Imani before you left.</p></div>
+</section>
+</main>
+
+<dialog id="sos" aria-labelledby="sos-t">
+  <div class="flash"><h2 id="sos-t">I am Deaf. I need help now.</h2>
+  <div class="sos-opts" id="sos-opts"><button>I can’t breathe</button><button>Chest pain</button><button>I feel faint</button><button>Bad reaction to medicine</button></div>
+  <p id="sos-msg" role="status"></p><button class="close">I am safe, close this</button></div>
+</dialog>
+<footer><a href="../index.html">All eight products</a><span>Fictional clinic. Drawn figures stand in for live video and do not show real signs.</span><small class="own">© 2026 Dhia Eddine Saied</small></footer>
+<script src="../js/handspoke.js"></script>
+</body>
+</html>
