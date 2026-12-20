@@ -1,6 +1,6 @@
 # Palettix
 
-![The 3D paint palette that opens the Palettix](covers/index.webp)
+![Palettix home page, a 3D paint palette that opens eight products](covers/index.webp)
 
 ## Table of Contents
 
@@ -26,7 +26,7 @@
 
 ## Project Name
 
-**Palettix**, a collection of eight working interface concepts. The package name is `uiux-concepts`.
+**Palettix**, a collection of eight working interface concepts. The package name is `palettix`.
 
 ## Overview
 
@@ -144,7 +144,7 @@ flowchart LR
 The bundles are included, so nothing needs to be installed to view the site. To edit the source, you need [Node.js](https://nodejs.org/) 18 or later.
 
 ```bash
-cd uiux-concepts
+cd Palettix
 npm install --prefix JSON
 ```
 
@@ -181,7 +181,7 @@ python art/paint.py
 ## Project Structure
 
 ```text
-uiux-concepts/
+Palettix/
 ├── index.html            Home page with the 3D palette
 ├── afterlabel/           One folder per product,
 ├── candlelist/           each with its index.html

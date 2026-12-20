@@ -27,7 +27,7 @@ async (page) => {
   await c.close();
   const r = await br.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } }), q = await r.newPage(); q.on('pageerror', e => errs.push('rm ' + e.message));
   for (const n of ['holdpoint', 'handspoke', 'afterlabel', 'reluma', 'candlelist', 'promptside', 'closepass', 'craquel']) { await q.goto(B + n + '/'); await q.waitForTimeout(900); }
-  for (const n of ['craquel', 'closepass', 'index']) await t('file ' + n, async () => { await q.goto('file:///C:/Users/Dhia/Downloads/first_video/uiux-concepts/' + (n === 'index' ? '' : n + '/') + 'index.html'); await q.waitForTimeout(1500); if (n === 'craquel') await q.screenshot({ path: '.playwright-mcp/t7.png' }); return q.title(); });
+  for (const n of ['craquel', 'closepass', 'index']) await t('file ' + n, async () => { await q.goto('file:///C:/Users/Dhia/Downloads/first_video/full-stack/Palettix/' + (n === 'index' ? '' : n + '/') + 'index.html'); await q.waitForTimeout(1500); if (n === 'craquel') await q.screenshot({ path: '.playwright-mcp/t7.png' }); return q.title(); });
   await r.close();
   return { errs, out };
 }
